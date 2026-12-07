@@ -1,0 +1,16 @@
+工程身份
+
+工程名从 stm32g431cbt6 改成 arw97521_g431。.ioc、调试配置和生成的固件都跟着改名。
+
+新增的控制
+
+User/Hal/arw97521.c：SPI 帧组包、相位 5.625° / 衰减 0.5 dB 编码、16 字节波束缓冲、加载时序辅助。
+（公开树中的厂商初始化表已清空，需自行按授权文档填写。）
+
+arw97521_board.c：板级 SPI1、TXLOAD/RXLOAD 脉冲、GLOBAL_TR、广播编程入口，以及 TIM2 收发窗口状态机。
+
+arw_shell.c：串口命令 arw（init / phase / dsa / beam / latch / ping / tr / frame / wr / rd）。上电不自动 init。
+
+commands.c：扩大命令行参数容量以容纳 arw beam。
+main.c：串口任务里调用 arw97521_board_init()；TIM2 中断调用帧状态机。
+uart_shell.c：逐字节接收并重新打开 UART RX。
