@@ -44,7 +44,7 @@ firmware/stm32_arw_shell/   STM32 Core/ + User/ sources (.ioc, linker)
 cpld/                       Verilog pass-through + testbench (historical)
 tools/serial_config/        CLI helpers over the UART shell
 tools/config_gui/           Small GUI to emit shell command patterns
-docs/                       Architecture, bring-up, test methods, connector photos
+docs/                       Architecture, bring-up, and test methods
 measurements/               Note only — raw lab data not published
 ```
 
@@ -54,9 +54,9 @@ measurements/               Note only — raw lab data not published
 2. Generate or attach **STM32CubeG4 HAL/CMSIS** (`Drivers/` is not vendored here).
 3. Add `User/Hal` and `User/Shell` to the build.
 4. Fill the empty init table in `User/Hal/Src/arw97521.c` from your **licensed** vendor docs before depending on `arw init`.
-5. Flash via SWD (connector callout: `docs/photos/J1_SWD.png`).
+5. Flash via SWD (J1).
 
-UART: USART1, **115200 8N1** (see `docs/photos/J2_USB_UART.png`).
+UART: USART1, **115200 8N1** (J2 USB-UART).
 
 ## Host tools
 
