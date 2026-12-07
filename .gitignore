@@ -1,0 +1,17 @@
+# Local vendor secrets — never commit filled init tables
+**/arw97521_vendor_private.h
+**/init_table.json
+**/phase_weights.xlsx
+tools/config_gui/pattern/
+tools/**/__pycache__/
+tools/**/.idea/
+
+# Build / IDE
+**/Debug/
+**/Release/
+**/.metadata/
+**/*.o
+**/*.elf
+**/*.map
+**/*.list
+**/.DS_Store
